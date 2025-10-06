@@ -1,4 +1,4 @@
-41:10
+59;25
 {/* <IoIosSearch size={24} className="text-slate-600" />
     <GoSearch size={24} className="text-slate-600" />
     <IoSearchSharp size={24} className="text-slate-600" /> */}

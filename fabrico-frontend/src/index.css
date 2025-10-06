@@ -3,3 +3,10 @@
 a.active {
   color: palevioletred;
 }
+
+body {
+  font-family: "Outfit", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: normal;
+}
