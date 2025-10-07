@@ -15,9 +15,9 @@ const Navbar = () => {
       <nav className="flex justify-between items-center w-full max-w-[1500px] h-16">
         {/* Left side */}
         <div>
-          <a href="">
+          <Link to="/">
             <img className="h-8 w-32" src={assets.logo} alt="" />
-          </a>
+          </Link>
         </div>
 
         {/* Center */}
