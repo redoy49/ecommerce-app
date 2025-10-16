@@ -5,7 +5,7 @@ import ProductItem from "../components/ProductItem";
 import Title from "../components/Title";
 
 const Collection = () => {
-  const { products } = useContext(ShopContext);
+  const { products, search, showSearch } = useContext(ShopContext);
   const [showFilter, setShowFilter] = useState(false);
   const [filterProducts, setFilterProducts] = useState([]);
   const [category, setCategory] = useState([]);
@@ -30,6 +30,13 @@ const Collection = () => {
 
   useEffect(() => {
     let filtered = [...products];
+
+     // Apply search filter
+    if (search && showSearch) {
+      filtered = filtered.filter((item) =>
+        item.name.toLowerCase().includes(search.toLowerCase())
+      );
+    }
 
     // Apply Category Filter
     if (category.length > 0) {
@@ -56,7 +63,7 @@ const Collection = () => {
     }
 
     setFilterProducts(filtered);
-  }, [products, category, subCategory, sortType]);
+  }, [products, category, subCategory, sortType, search, showSearch]);
 
   return (
     <div className="flex flex-col sm:flex-row justify-between gap-1 sm:gap-10 pt-10">

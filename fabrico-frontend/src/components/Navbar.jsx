@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 import { assets } from "../assets/assets";
 import { Link, NavLink } from "react-router";
 import { FiUser } from "react-icons/fi";
@@ -6,9 +6,11 @@ import { TbSearch } from "react-icons/tb";
 import { IoBagHandleOutline } from "react-icons/io5";
 import { RiMenu3Line } from "react-icons/ri";
 import { IoChevronBackOutline } from "react-icons/io5";
+import { ShopContext } from "../context/ShopContext";
 
 const Navbar = () => {
   const [visible, setVisible] = useState(false);
+  const { showSearch, setShowSearch } = useContext(ShopContext);
 
   return (
     <header className="w-full flex justify-center bg-white border-b border-black/6">
@@ -16,7 +18,7 @@ const Navbar = () => {
         {/* Left side */}
         <div>
           <Link to="/">
-            <img className="h-8 w-32" src={assets.logo} alt="" />
+            <img className="h-8 w-36" src={assets.logo} alt="" />
           </Link>
         </div>
 
@@ -38,7 +40,11 @@ const Navbar = () => {
 
         {/* Right */}
         <div className="flex gap-6">
-          <TbSearch size={24} className="text-slate-600 cursor-pointer" />
+          <TbSearch
+            onClick={(e) => setShowSearch(!showSearch)}
+            size={24}
+            className="text-slate-600 cursor-pointer"
+          />
           <div className="group relative">
             <FiUser size={24} className="text-slate-600" />
             <div className="group-hover:block hidden absolute dropdown-menu right-0 pt-6">
