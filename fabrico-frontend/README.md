@@ -1,4 +1,4 @@
-2:35:00
+3:50:00
 <IoIosSearch size={24} className="text-slate-600" />
 <GoSearch size={24} className="text-slate-600" />
 <IoSearchSharp size={24} className="text-slate-600" /> 
@@ -14,4 +14,4 @@
 When to use useLocation():
 To dynamically render content based on the current URL path.
 To extract query parameters from the URL for filtering or data fetching.
-To access state passed during navigation, for example, after a redirect.
+To access state passed during navigation, for example, after a redirect.  

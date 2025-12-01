@@ -8,7 +8,7 @@ const ProductItem = ({ item }) => {
 
   return (
     <>
-      <Link to={`product/${item._id}`} className="text-gray-700 cursor-pointer">
+      <Link to={`/product/${item._id}`} className="text-gray-700 cursor-pointer">
         <div>
           <img src={image[0]} alt={name} />
         </div>

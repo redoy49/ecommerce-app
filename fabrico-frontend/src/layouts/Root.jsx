@@ -8,8 +8,8 @@ const Root = () => {
   return (
     <div className="px-4 sm:px-[5vw] md:px-[7vw] lg:px-[9vw]">
       <Navbar />
-      <SearchBar/>
-      <main>
+      <SearchBar />
+      <main className="max-w-[1500px] mx-auto">
         <Outlet />
       </main>
       <Footer />

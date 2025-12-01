@@ -10,7 +10,7 @@ import { ShopContext } from "../context/ShopContext";
 
 const Navbar = () => {
   const [visible, setVisible] = useState(false);
-  const { showSearch, setShowSearch } = useContext(ShopContext);
+  const { setShowSearch, getCartCount } = useContext(ShopContext);
 
   return (
     <header className="w-full flex justify-center bg-white border-b border-black/6">
@@ -41,7 +41,7 @@ const Navbar = () => {
         {/* Right */}
         <div className="flex gap-6">
           <TbSearch
-            onClick={(e) => setShowSearch(!showSearch)}
+            onClick={() => setShowSearch((prev) => !prev)}
             size={24}
             className="text-slate-600 cursor-pointer"
           />
@@ -64,7 +64,7 @@ const Navbar = () => {
           <Link className="relative" to="/cart">
             <IoBagHandleOutline size={24} className="text-slate-600" />
             <p className="absolute right-[-6px] bottom-[-6px] w-4 text-center leading-4 bg-black text-white aspect-square rounded-full text-[9px]">
-              6
+              {getCartCount()}
             </p>
           </Link>
           <RiMenu3Line

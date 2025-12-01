@@ -5,11 +5,13 @@ import App from "./App.jsx";
 import { RouterProvider } from "react-router";
 import router from "./routes/index.jsx";
 import ShopContextProvider from "./context/ShopContextProvider.jsx";
+import { Toaster } from "react-hot-toast";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ShopContextProvider>
       <RouterProvider router={router} />
+      <Toaster position="top-right" />
     </ShopContextProvider>
   </StrictMode>
 );
