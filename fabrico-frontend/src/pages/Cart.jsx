@@ -2,11 +2,14 @@ import React, { useContext, useEffect, useState } from "react";
 import { ShopContext } from "../context/ShopContext";
 import Title from "../components/Title";
 import { MdDeleteForever } from "react-icons/md";
+import CartTotal from "../components/CartTotal";
+import { useNavigate } from "react-router";
 
 const Cart = () => {
   const { products, currency, cartItems, updateQuantity } =
     useContext(ShopContext);
   const [cartData, setCartData] = useState([]);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const tempData = [];
@@ -65,7 +68,15 @@ const Cart = () => {
               </div>
 
               <input
-                onChange={(e) => e.target.value === '' || e.target.value === '0'? null: updateQuantity(item._id, item.size, Number(e.target.value))}
+                onChange={(e) =>
+                  e.target.value === "" || e.target.value === "0"
+                    ? null
+                    : updateQuantity(
+                        item._id,
+                        item.size,
+                        Number(e.target.value)
+                      )
+                }
                 className="border border-black/8  outline-0 max-w-10 sm:max-w-20 px-1 sm:px-2 py-1"
                 type="number"
                 min={1}
@@ -80,6 +91,20 @@ const Cart = () => {
             </div>
           );
         })}
+      </div>
+
+      <div className="flex justify-end my-16">
+        <div className="w-full sm:w-[450px]">
+          <CartTotal />
+          <div className="w-full text-end mt-6">
+            <button
+              onClick={() => navigate("/place-order")}
+              className="bg-gray-800 text-white px-5 py-2.5 rounded-xs text-sm cursor-pointer"
+            >
+              Proceed to Checkout
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
