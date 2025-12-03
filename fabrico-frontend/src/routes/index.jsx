@@ -8,7 +8,7 @@ import Product from "../pages/Product";
 import Cart from "../pages/Cart";
 import Login from "../pages/Login";
 import PlaceOrder from "../pages/PlaceOrder";
-import Order from "../pages/Orders";
+import Orders from "../pages/Orders";
 
 const router = createBrowserRouter([
   {
@@ -48,8 +48,8 @@ const router = createBrowserRouter([
         element: <PlaceOrder />,
       },
       {
-        path: "order",
-        element: <Order />,
+        path: "orders",
+        element: <Orders />,
       },
     ],
   },

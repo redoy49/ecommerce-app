@@ -1,4 +1,4 @@
-4:10:20
+Day Seven: 4:28:20
 <IoIosSearch size={24} className="text-slate-600" />
 <GoSearch size={24} className="text-slate-600" />
 <IoSearchSharp size={24} className="text-slate-600" /> 
