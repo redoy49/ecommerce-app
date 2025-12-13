@@ -46,7 +46,9 @@ const Navbar = () => {
             className="text-slate-600 cursor-pointer"
           />
           <div className="group relative">
-            <FiUser size={24} className="text-slate-600" />
+            <Link to="/login">
+              <FiUser size={24} className="text-slate-600" />
+            </Link>
             <div className="group-hover:block hidden absolute dropdown-menu right-0 pt-6">
               <ul className="flex flex-col gap-2 w-36 py-3 px-5 bg-slate-50 text-gray-500 rounded">
                 <li className="hover:text-black cursor-pointer">
