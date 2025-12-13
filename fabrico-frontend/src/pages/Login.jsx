@@ -5,7 +5,6 @@ const Login = () => {
 
   const onSubmitHandler = (e) => {
     e.preventDefault();
-    console.log(e.target.value);
   };
 
   return (
