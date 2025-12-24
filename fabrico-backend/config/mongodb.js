@@ -6,8 +6,6 @@ const connectDB = async () => {
   });
 
   await mongoose.connect(`${process.env.MONGO_URI}/e-commerce`);
-
-  // const userSchema = new mongoose.Schema({});
 };
 
 export default connectDB;
